@@ -57,13 +57,29 @@ jobs:
     needs: [exe, linux]
     runs-on: ubuntu-latest
     steps:
+      # 先 checkout 再下载产物：checkout 会清空工作目录
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
+      - name: 发布说明：下载提示 + CHANGELOG 里这一版的内容
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          {
+            echo "**下载**：Windows 用 \`ligrid.exe\`，放进任意文件夹双击打开（没有代码签名，第一次运行点「更多信息 → 仍要运行」）；Linux 用 \`.rpm\` 或 \`.deb\`（x86_64）。从源码运行和用法见 [README](https://github.com/${GITHUB_REPOSITORY}#快速开始)，官方模型在[模型站](https://zy-tolearn.github.io/ligrid/)。"
+            echo
+            awk -v h="## [$v]" 'index($0, "## [") == 1 { if (on) exit; if (index($0, h) == 1) { on = 1; next } } on' CHANGELOG.md
+          } > notes.md
+          cat notes.md
       - name: 发布
         uses: softprops/action-gh-release@v2
         with:
+          name: 栗格 LiGrid ${{ github.ref_name }}
+          body_path: notes.md
           files: |
             dist/ligrid.exe
             dist/*.rpm
