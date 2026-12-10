@@ -1,0 +1,71 @@
+name: Release
+
+# 推一个 v* 标签：跑自检 → 打包 Windows exe 和 Linux 安装包（rpm / deb）→ 发 GitHub Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/ligrid.exe
+
+  linux:
+    runs-on: ubuntu-latest
+    env:
+      NFPM_VERSION: 2.49.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: 安装 nfpm
+        run: |
+          mkdir -p "$RUNNER_TEMP/nfpm" && cd "$RUNNER_TEMP/nfpm"
+          f="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          curl -sSfLO "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/$f"
+          curl -sSfL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/checksums.txt" | grep " $f\$" | sha256sum -c -
+          tar -xzf "$f" nfpm
+          echo "$RUNNER_TEMP/nfpm" >> "$GITHUB_PATH"
+      - run: npm run build:pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/*.rpm
+            dist/*.deb
+
+  release:
+    needs: [exe, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: 发布
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/ligrid.exe
+            dist/*.rpm
+            dist/*.deb
+          generate_release_notes: true

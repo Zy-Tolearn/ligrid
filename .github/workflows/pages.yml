@@ -1,0 +1,49 @@
+name: Pages
+
+# 模型站（site/）：main 有改动就重新生成画廊、skill.md 和素材，发布到 GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: 生成画廊、skill.md 和素材
+        run: node scripts/build-site.mjs
+        env:
+          # 网站地址跟着 Pages 的实际设置走（换了自定义域名也对）；仓库名取自 GITHUB_REPOSITORY
+          LIGRID_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+      - name: 模板不发布
+        run: rm site/skill.src.md
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

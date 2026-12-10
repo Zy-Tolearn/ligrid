@@ -1,0 +1,21 @@
+{
+  "name": "贴片抽屉 A",
+  "note": "示例项目：5×6 底板（A1 一盘打完），电阻 / 电容 / LED / 编带 / 镊子。位置码 = 底板编号·列字母行号，分格按小键盘顺序（前排左起为 1）。",
+  "theme": "classic",
+  "items": [
+    {"id":"plate","code":"BP-5x6"},
+    {"id":"res","code":"BX-2x1x3-4x2","name":"电阻 0603","at":[0,0],"params":{"labels":["0R","10R","100R","1k","4k7","10k","47k","100k"]}},
+    {"id":"res-lid","code":"LD-2x1","on":"res","color":"#F7D959","params":{"text":"R 0603"}},
+    {"id":"cap","code":"BX-2x1x3-4x2","name":"电容 0603","at":[2,0],"params":{"labels":["10p","22p","100p","1n","10n","100n","1u","10u"]}},
+    {"id":"cap-lid","code":"LD-2x1","on":"cap","params":{"text":"C 0603"}},
+    {"id":"led","code":"BX-1x1x3-2x2","name":"LED 0805","at":[0,1],"params":{"labels":["RED","GRN","BLU","WHT"]}},
+    {"id":"led-lid","code":"LD-1x1","on":"led","color":"#E8AFCF","params":{"text":"LED"}},
+    {"id":"tape","code":"TP-2x2x2-8","name":"8mm 编带","at":[0,4]},
+    {"id":"ic","code":"BX-2x1x3-3x1","name":"IC","at":[2,4],"params":{"labels":["SOT-23","SOP-8","QFN"],"tabDepth":9}},
+    {"id":"diode","code":"BX-1x2x3-1x3","name":"二极管","at":[4,0],"params":{"labels":["4148","SS34","TVS"]}},
+    {"id":"mos","code":"BX-1x1x3-2x2","name":"三极管 / MOS","at":[3,3],"params":{"labels":["8050","8550","AO34","2302"]}},
+    {"id":"xtal","code":"BX-1x1x3-2x2","name":"晶振","at":[3,5],"params":{"labels":["8M","12M","16M","32k"]}},
+    {"id":"tools","code":"CU-3x1x3","name":"镊子","at":[0,3],"params":{"pockets":[{"shape":"slot","x":0,"y":8.5,"w":116,"d":10,"depth":9,"label":""},{"shape":"slot","x":0,"y":-7.5,"w":116,"d":10,"depth":9,"label":""},{"shape":"finger","x":0,"y":0.5,"w":22,"depth":12}]}},
+    {"id":"misc","code":"BX-2x1x3-2x1","name":"杂项","at":[0,2],"params":{"labels":["FUSE","MISC"]}}
+  ]
+}

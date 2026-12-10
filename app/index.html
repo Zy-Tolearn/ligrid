@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>栗格 LiGrid · 参数化收纳</title>
+  <link rel="icon" type="image/svg+xml" href="./logo-mark.svg">
+  <link rel="preload" href="./fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // 主题在样式加载前定好，避免闪白：gewu.theme = system | light | dark
+    (function () {
+      var t = 'system';
+      try { t = localStorage.getItem('gewu.theme') || 'system'; } catch (e) {}
+      var q = new URLSearchParams(location.search).get('theme');
+      if (q === 'dark' || q === 'light' || q === 'system') t = q;
+      var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePref = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./materials.css">
+  <script type="importmap">
+    { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="brand" title="栗格 LiGrid">
+          <img class="brand-logo" src="./logo-mark.svg" width="22" height="22" alt="">
+          <span class="brand-name">栗格</span>
+        </div>
+        <span class="crumb-sep">/</span>
+        <button class="proj-btn" id="projBtn" title="切换收纳"><span id="projName">—</span><svg class="i" viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
+        <span class="sync" id="sync" data-state="idle"><i></i><span>就绪</span></span>
+      </div>
+      <div class="tb-center">
+        <div class="codebox" id="codebox">
+          <span class="type-dot" id="codeDot"></span>
+          <input id="codeInput" spellcheck="false" autocomplete="off" placeholder="输入栗格码，回车生成 · 如 BX-2x1x3-4x2">
+          <span class="code-addr" id="codeAddr"></span>
+          <kbd>↵</kbd>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="ibtn theme-btn" id="btnTheme" title="外观：跟随系统" aria-label="切换外观"></button>
+        <button class="btn ghost" id="btnTour" title="操作指引"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.5-.7 1v.4M8 11.2v.1"/></svg></button>
+        <button class="btn ghost" id="btnRules"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 8h11M8 2.5v11"/></svg>计数规则</button>
+        <button class="btn primary" id="btnExportAll"><svg class="i" viewBox="0 0 16 16"><path d="M4.5 6V2.5h7V6M4.5 11.5h-1a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1"/><path d="M4.5 9.5h7v4h-7z"/></svg>打印</button>
+      </div>
+    </header>
+
+    <aside class="left panel">
+      <div class="shelf" id="shelf"></div>
+      <div class="tabs" data-for="left">
+        <button class="on" data-tab="layers">图层</button>
+        <button data-tab="mats">物料<span class="tab-n"></span></button>
+        <button data-tab="assets">组件</button>
+      </div>
+      <div class="pane" id="paneLayers">
+        <div class="layer-head"><span>零件</span><span class="muted" id="layerCount"></span></div>
+        <div class="layers" id="layers"></div>
+      </div>
+      <div class="pane hidden" id="paneAssets">
+        <div class="add-code">
+          <svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>
+          <input id="addCode" spellcheck="false" placeholder="栗格码直接添加…">
+        </div>
+        <div id="assets"></div>
+      </div>
+      <div class="pane hidden" id="paneMats"></div>
+    </aside>
+
+    <main class="stage">
+      <div id="viewport"></div>
+      <div id="overlay"></div>
+      <div class="stage-meta"><span>1 格 = 42 mm</span><span>1 层 = 7 mm</span><span id="statBuild"></span></div>
+      <div class="toolbar" id="toolbar">
+        <div class="tg">
+          <button data-view="persp" class="on" title="透视  1"><svg class="i" viewBox="0 0 16 16"><path d="M8 2 13.5 5v6L8 14 2.5 11V5z"/><path d="M2.5 5 8 8l5.5-3M8 8v6"/></svg></button>
+          <button data-view="top" title="顶视  2"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M6.2 2.5v11M9.8 2.5v11M2.5 8h11"/></svg></button>
+          <button data-view="front" title="正视  3"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 12.5h11M3.5 12.5V6h9v6.5M3.5 8.5h9"/></svg></button>
+        </div>
+        <div class="tsep"></div>
+        <div class="tg">
+          <button data-flag="explode" title="爆炸视图  E"><svg class="i" viewBox="0 0 16 16"><path d="M3 10.5h10v3H3zM3 3h10v2.2H3z"/><path d="M8 6.5v2.8M6.4 7.8 8 6.2l1.6 1.6"/></svg></button>
+          <button data-act="spread" title="摊开：叠着的盒子摆开、盖子全开、格子里装什么一目了然  T（⇧T 全部收纳）"><svg class="i" viewBox="0 0 16 16"><rect x="2" y="2.5" width="5" height="4.5" rx="1"/><rect x="9" y="2.5" width="5" height="4.5" rx="1"/><rect x="2" y="9" width="5" height="4.5" rx="1"/><rect x="9" y="9" width="5" height="4.5" rx="1"/></svg></button>
+          <button data-flag="open" title="全部开盖  O（点一下盒子就会掀开它的盖）"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 13.5h11M3.5 13.5V10h9v3.5"/><path d="M12.5 9.2 6.6 3.3" /><circle cx="12.5" cy="9.6" r=".9"/></svg></button>
+          <button data-flag="section" title="剖切  X"><svg class="i" viewBox="0 0 16 16"><path d="M3 4.5h10v8H3z"/><path d="M8 2v12" stroke-dasharray="1.6 1.6"/></svg></button>
+          <button data-flag="dims" class="on" title="尺寸标注  M"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 11h11M2.5 9v4M13.5 9v4"/><path d="M4 6.5h8" opacity=".5"/></svg></button>
+          <button data-flag="rulers" class="on" title="棋盘坐标  R"><svg class="i" viewBox="0 0 16 16"><path d="M5 2.5v11M2.5 5h11"/><text x="8.6" y="4.4" font-size="4" fill="currentColor" stroke="none" font-family="monospace">A</text><text x="1.6" y="11" font-size="4" fill="currentColor" stroke="none" font-family="monospace">1</text></svg></button>
+        </div>
+        <div class="tsep"></div>
+        <div class="tg">
+          <button data-act="fit" title="适配全部  ⇧1 · 聚焦选中  F"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+          <button data-act="shot" title="截图 PNG"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="8" rx="1.5"/><circle cx="8" cy="8.5" r="2.2"/><path d="M6 4.5l.8-1.5h2.4l.8 1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="spreadbar hidden" id="spreadBar"></div>
+      <div class="toasts" id="toasts"></div>
+      <div class="empty-hint hidden" id="emptyHint">
+        <b class="eh-title">底板就位，往上摆盒子</b>
+        <span class="eh-sub">从模板开始，或者直接敲一个栗格码</span>
+        <div class="empty-cards">
+          <button class="empty-card" data-empty="wizard"><span class="ec-ico"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M6.2 2.5v11M9.8 2.5v11M2.5 6.2h11M2.5 9.8h11"/></svg></span><b>按打印机生成底板</b><span>拓竹 A1 mini 到 H2D，桌面或 SKÅDIS 洞洞板</span></button>
+          <button class="empty-card" data-empty="template"><span class="ec-ico"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 5.5h11v7a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M6.2 5.5v8M9.8 5.5v8M2.5 3.5h11"/></svg></span><b>从元件盒模板开始</b><span>4×4 翻盖贴片收纳，阻容、分立、IC 都有位置</span></button>
+          <button class="empty-card" data-empty="code"><span class="ec-ico"><svg class="i" viewBox="0 0 16 16"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg></span><b>输入栗格码</b><span>例如 BX-2x1x3-4x2，回车就生成</span></button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="right panel">
+      <div class="tabs" data-for="right">
+        <button class="on" data-tab="design">设计</button>
+        <button data-tab="print">打印</button>
+      </div>
+      <div class="pane scroll" id="paneDesign"></div>
+      <div class="pane scroll hidden" id="panePrint"></div>
+    </aside>
+  </div>
+  <div id="pop" class="pop hidden"></div>
+  <div id="modal" class="modal hidden"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

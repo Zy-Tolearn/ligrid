@@ -1,0 +1,62 @@
+{
+  "name": "ligrid",
+  "version": "0.4.0",
+  "description": "栗格 LiGrid（栗子工作室）— 参数化 Gridfinity 收纳系统：计数法 + 栗格码 + Figma 式界面 + 物料记录 + Bambu Lab 一键打印",
+  "keywords": [
+    "gridfinity",
+    "3d-printing",
+    "parametric",
+    "storage",
+    "smd",
+    "bambu-lab",
+    "ikea-skadis",
+    "manifold",
+    "threejs"
+  ],
+  "homepage": "https://zy-tolearn.github.io/ligrid/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zy-Tolearn/ligrid.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zy-Tolearn/ligrid/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "bin": {
+    "ligrid": "cli/ligrid.mjs",
+    "gewu": "cli/gewu.mjs"
+  },
+  "files": [
+    "app",
+    "cli",
+    "src",
+    "examples",
+    "docs/SPEC.md",
+    "server.mjs",
+    "CLAUDE.md"
+  ],
+  "scripts": {
+    "start": "node server.mjs --open",
+    "dev": "node server.mjs",
+    "gen": "node cli/ligrid.mjs",
+    "test": "node test/selftest.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
+    "shot": "node scripts/shot.mjs",
+    "site": "node scripts/build-site.mjs",
+    "build:exe": "node scripts/build-exe.mjs",
+    "build:pkg": "node scripts/build-exe.mjs && node scripts/build-pkg.mjs"
+  },
+  "dependencies": {
+    "manifold-3d": "3.5.5",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "rcedit": "^5.0.2"
+  }
+}

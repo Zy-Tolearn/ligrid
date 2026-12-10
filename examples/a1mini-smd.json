@@ -1,0 +1,29 @@
+{
+  "name": "A1 mini 元件盒",
+  "note": "4×4 桌面一盘，全部翻盖。0402 / 0603 阻容各一盒，0805、1206 阻容混装，后排二极管、三极管、LED、IC 编带。盒子 2 层高，底板 168 mm 一次打完。",
+  "printer": "A1mini",
+  "theme": "classic",
+  "items": [
+    {"id":"plate","code":"BP-4x4","params":{"letter":"A"}},
+    {"id":"r0402","code":"BX-2x1x2-5x2.H","at":[0,0],"name":"电阻 0402","params":{"labels":["0R","10R","100R","1k","2k2","4k7","10k","22k","47k","100k"]}},
+    {"id":"r0402-lid","code":"LD-2x1.H","on":"r0402","color":"#F7D959","params":{"text":"R 0402"}},
+    {"id":"c0402","code":"BX-2x1x2-5x2.H","at":[2,0],"name":"电容 0402","params":{"labels":["10p","22p","100p","1n","10n","100n","1u","2u2","4u7","10u"]}},
+    {"id":"c0402-lid","code":"LD-2x1.H","on":"c0402","params":{"text":"C 0402"}},
+    {"id":"r0603","code":"BX-2x1x2-5x2.H","at":[0,1],"name":"电阻 0603","params":{"labels":["0R","10R","100R","1k","2k2","4k7","10k","22k","47k","100k"]}},
+    {"id":"r0603-lid","code":"LD-2x1.H","on":"r0603","color":"#F7D959","params":{"text":"R 0603"}},
+    {"id":"c0603","code":"BX-2x1x2-5x2.H","at":[2,1],"name":"电容 0603","params":{"labels":["10p","22p","100p","1n","10n","100n","1u","2u2","4u7","10u"]}},
+    {"id":"c0603-lid","code":"LD-2x1.H","on":"c0603","params":{"text":"C 0603"}},
+    {"id":"rc0805","code":"BX-2x1x2-4x2.H","at":[0,2],"name":"阻容 0805","params":{"labels":["0R","1k","10k","100k","100n","1u","10u","22u"]}},
+    {"id":"rc0805-lid","code":"LD-2x1.H","on":"rc0805","color":"#F7D959","params":{"text":"RC 0805"}},
+    {"id":"rc1206","code":"BX-2x1x2-4x2.H","at":[2,2],"name":"阻容 1206","params":{"labels":["0R","10R","1k","10k","1u","10u","22u","47u"]}},
+    {"id":"rc1206-lid","code":"LD-2x1.H","on":"rc1206","color":"#F7D959","params":{"text":"RC 1206"}},
+    {"id":"diode","code":"BX-1x1x2-2x2.H","at":[0,3],"name":"二极管","params":{"labels":["4148","SS14","SS34","TVS"]}},
+    {"id":"diode-lid","code":"LD-1x1.H","on":"diode","color":"#DE4343","params":{"text":"DIODE"}},
+    {"id":"trans","code":"BX-1x1x2-2x2.H","at":[1,3],"name":"三极管 / MOS","params":{"labels":["8050","8550","3400","3401"]}},
+    {"id":"trans-lid","code":"LD-1x1.H","on":"trans","color":"#AE96D4","params":{"text":"BJT / MOS"}},
+    {"id":"led","code":"BX-1x1x2-2x2.H","at":[2,3],"name":"LED","params":{"labels":["RED","GRN","BLU","WHT"]}},
+    {"id":"led-lid","code":"LD-1x1.H","on":"led","color":"#E8AFCF","params":{"text":"LED"}},
+    {"id":"ic","code":"BX-1x1x2-2x1.H","at":[3,3],"name":"IC / 编带","params":{"labels":["IC","TAPE"]}},
+    {"id":"ic-lid","code":"LD-1x1.H","on":"ic","color":"#9B9EA0","params":{"text":"IC"}}
+  ]
+}

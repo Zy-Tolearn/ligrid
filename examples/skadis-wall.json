@@ -1,0 +1,14 @@
+{
+  "name": "洞洞板工作台",
+  "note": "IKEA SKÅDIS 上挂一块 4×2 层板：前排阻容和 IC，后排深盒放镊子、剪钳。A1 一盘打完层板，挂架平放另打。",
+  "printer": "A1",
+  "theme": "classic",
+  "items": [
+    {"id":"shelf","code":"BP-4x2.K","params":{"letter":"W"}},
+    {"id":"rc","code":"BX-2x1x3-4x2","at":[0,0],"name":"阻容","params":{"labels":["10R","100R","1k","10k","100n","1u","10u","22p"]}},
+    {"id":"ic","code":"BX-2x1x3-3x1","at":[2,0],"name":"IC","params":{"labels":["SOP-8","SOT-23","QFN"]}},
+    {"id":"tool1","code":"BX-2x1x6-2x1","at":[0,1],"name":"镊子 / 剪钳"},
+    {"id":"small1","code":"BX-1x1x6","at":[2,1],"name":"焊锡丝"},
+    {"id":"small2","code":"BX-1x1x6","at":[3,1],"name":"吸锡带"}
+  ]
+}

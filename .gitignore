@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 生成物：模型、截图、exe
+out/
+dist/
+
+# 分享站的生成物（npm run site 重新生成）
+site/gallery/
+site/assets/
+site/skill.md
+
+# 宣传视频工程：素材、配乐和演示数据另外管理，不随仓库发布
+promo/
+
+# 你自己的项目（示例在 examples/，首次启动会自动放一个到 projects/）
+projects/
+*.deleted
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+.claude/settings.local.json
