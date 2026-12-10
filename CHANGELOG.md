@@ -2,6 +2,11 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 模型站
+- 首页的「AI 助手回复」卡片换成终端窗口：选一个需求，终端里一行行跑出 AI 会做的事（读 skill.md、写项目文件、`check`、按标签放物料），最后回复位置码 + 栗格码。命令都是栗格真有的。
+
 ## [0.4.0] — 2026-12-10
 
 首次公开发布：源码、模型站（https://zy-tolearn.github.io/ligrid/ ）、Windows exe 和 Linux 安装包。

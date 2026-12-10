@@ -60,59 +60,92 @@
   onScroll();
 
   // ── 首页那句话 ──
-  // reply：AI 大概会怎么回（示意）。栗格码、数量取自官方模型和示例收纳，不是编的
+  // term：AI 助手在终端里大概会怎么干（示意）。命令是栗格真有的，栗格码取自官方模型和示例收纳，不是编的
+  //   ['tool', 名, 参数]  ['out', 结果]  ['ok', 成功的结果]  ['say', 说的话]  ['part', 位置码, 栗格码, 名字]
+  const CHECK = ['ok', '✓ 没有问题'];
   const ASKS = [
     {
       tab: '阻容元件盒', ask: '帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。',
-      reply: {
-        say: '写好了，两个翻盖盒各 10 格，盖面刻上了阻值和容值。',
-        rows: [['A·A1', 'BX-2x1x2-5x2.H', '电阻 0402'], ['A·C1', 'BX-2x1x2-5x2.H', '电容 0402'], ['A', 'BP-4x4', '底板']],
-        ok: '检查没有问题，A1 mini 一盘打完底板',
-      },
+      term: [
+        ['tool', 'Fetch', 'skill.md'],
+        ['tool', 'Write', 'projects/smd-0402.json'],
+        ['out', '界面已刷新：2 个翻盖盒 + BP-4x4'],
+        ['tool', 'Bash', 'node cli/ligrid.mjs check projects/smd-0402.json'],
+        CHECK,
+        ['say', '写好了，两个翻盖盒各 10 格，盖面刻上了阻值和容值。A1 mini 一盘打完底板。'],
+        ['part', 'A·A1', 'BX-2x1x2-5x2.H', '电阻 0402'], ['part', 'A·C1', 'BX-2x1x2-5x2.H', '电容 0402'], ['part', 'A', 'BP-4x4', '底板'],
+      ],
     },
     {
-      tab: '照着实物做', ask: '给照片里这把镊子做个定制盒，旁边那枚 1 元硬币是参照。', hint: '把照片一起发过去',
-      reply: {
-        say: '按 1 元硬币 ⌀25 mm 换算，镊子约 115 × 9 mm。挖了两条槽，中间留一个取物指槽。',
-        rows: [['T·A1', 'CU-3x1x3', '镊子 · 槽深 9 mm']],
-        ok: '检查没有问题。要贴合得更紧，给我一个卡尺读数',
-      },
+      tab: '照着实物做', ask: '给照片里这把镊子做个定制盒，旁边那枚 1 元硬币是参照。', hint: '把照片一起发过去', attach: '图片 #1',
+      term: [
+        ['tool', 'Fetch', 'skill.md'],
+        ['say', '1 元硬币 ⌀25 mm 做参照，镊子约 115 × 9 mm。'],
+        ['tool', 'Write', 'projects/bench.json'],
+        ['out', '2 条槽 116 × 10 · 深 9 · 中间取物指槽'],
+        ['tool', 'Bash', 'node cli/ligrid.mjs check projects/bench.json'],
+        CHECK,
+        ['say', '放在前排，3 格宽、3 层高。要贴合得更紧，给我一个卡尺读数。'],
+        ['part', 'T·A1', 'CU-3x1x3', '镊子'],
+      ],
     },
     {
       tab: '挂上洞洞板', ask: '把我的贴片元件盒整套挂到 IKEA SKÅDIS 洞洞板上，然后开始打印。',
-      reply: {
-        say: '底板换成了洞洞板层板，挂架平躺另打，已经按热床分好盘。',
-        rows: [['W', 'BP-4x2.K', '层板'], ['W', '洞洞板挂架', '× 2，平躺打印']],
-        ok: '已在 Bambu Studio 打开第 1 盘',
-      },
+      term: [
+        ['tool', 'Edit', 'projects/smd-drawer.json'],
+        ['out', 'BP-4x2 → BP-4x2.K'],
+        ['tool', 'Bash', 'node cli/ligrid.mjs check projects/smd-drawer.json'],
+        CHECK,
+        ['tool', 'Bash', 'node cli/ligrid.mjs project projects/smd-drawer.json --open 1'],
+        ['out', '↗ 已用 Bambu Studio 打开'],
+        ['say', '底板换成了洞洞板层板，挂架平躺另打，已经按热床分好盘。'],
+        ['part', 'W', 'BP-4x2.K', '层板'], ['part', 'W', '洞洞板挂架', '× 2，平躺打印'],
+      ],
     },
     {
-      tab: '按订单分盒', ask: '按这张立创订单做收纳，每一格标上物料。', hint: '把订单 .xls 一起发过去，收货信息不会写进项目',
-      reply: {
-        say: '订单里 17 种物料，按封装分进 5 个翻盖盒，每格标上了值。',
-        rows: [['B·A1', 'BX-1x1x3-2x2.H', '电阻 0402'], ['B·C1', 'BX-2x1x3-3x2.H', '电容'], ['B·C2', 'BX-2x2x3.H', 'LED 编带卷']],
-        ok: '17 种都放好了，收货信息没有写进项目',
-      },
+      tab: '按订单分盒', ask: '按这张立创订单做收纳，每一格标上物料。', hint: '把订单 .xls 一起发过去，收货信息不会写进项目', attach: '订单详情.xls',
+      term: [
+        ['tool', 'Bash', 'node cli/ligrid.mjs import 订单详情.xls projects/order.json --no-place'],
+        ['out', '17 种物料 · 只取商品明细'],
+        ['tool', 'Write', 'projects/order.json'],
+        ['tool', 'Bash', 'node cli/ligrid.mjs bom projects/order.json --place'],
+        ['ok', '✓ 已放 17/17'],
+        ['say', '按封装分进 5 个翻盖盒，每格标上了值，收货信息没有写进项目。'],
+        ['part', 'B·A1', 'BX-1x1x3-2x2.H', '电阻 0402'], ['part', 'B·C1', 'BX-2x1x3-3x2.H', '电容'], ['part', 'B·C2', 'BX-2x2x3.H', 'LED 编带卷'],
+      ],
     },
   ];
   const skillUrl = $('#skillUrl'), askEl = $('#promptAsk'), hintEl = $('#promptHint'), asksEl = $('#asks');
   skillUrl.textContent = SKILL;
   let askI = 0;
 
-  // AI 的回复：换需求时一行一行重新冒出来
-  const replyEl = $('#reply');
-  function showReply(i, delay = 0) {
-    const r = ASKS[i].reply;
-    replyEl.classList.remove('show');
-    $('#replySay').textContent = r.say;
-    $('#replyRows').innerHTML = r.rows.map(([a, c, n]) => `<li class="st"><span class="addr">${esc(a)}</span><code>${esc(c)}</code><span class="nm">${esc(n)}</span></li>`).join('');
-    $('#replyOk').textContent = r.ok;
-    const parts = [$('.reply-head', replyEl), $('#replySay'), ...$$('#replyRows li'), $('#replyOk')];
-    parts.forEach((el, k) => { el.classList.add('st'); el.style.setProperty('--d', `${delay + k * 110}ms`); });
-    void replyEl.offsetWidth;
-    replyEl.classList.add('show');
+  // 终端：换需求时清屏，一行一行重新跑出来；动作慢一点，结果紧跟着
+  const tty = $('#tty'), ttyBody = $('#ttyBody');
+  const GAP = { me: 0, tool: 300, out: 140, ok: 140, say: 340, part: 90, caret: 260 };
+  function ttyLine([k, a, b, c]) {
+    if (k === 'tool') return `<div class="tl tl-tool"><i>●</i><span><b>${esc(a)}</b><em>(${esc(b)})</em></span></div>`;
+    if (k === 'out' || k === 'ok') return `<div class="tl tl-out${k === 'ok' ? ' ok' : ''}"><i>⎿</i><span>${esc(a)}</span></div>`;
+    if (k === 'say') return `<div class="tl tl-say"><i>●</i><span>${esc(a)}</span></div>`;
+    return `<div class="tl tl-part"><span class="pa">${esc(a)}</span><span class="pc">${esc(b)}</span><span class="pn">${esc(c)}</span></div>`;
   }
-  showReply(0, calm ? 0 : 500);
+  function showTerm(i, delay = 0) {
+    const a = ASKS[i];
+    const lines = a.term.map(ttyLine);
+    const first = lines.findIndex((l) => l.includes('tl-part'));
+    if (first >= 0) lines.splice(first, lines.length - first, `<div class="tparts">${lines.slice(first).join('')}</div>`);
+    tty.classList.remove('show');
+    ttyBody.innerHTML = `<div class="tl tl-me"><i>&gt;</i><span>${a.attach ? `<span class="tty-att">[${esc(a.attach)}]</span> ` : ''}读一下 skill.md，然后${esc(a.ask)}</span></div>`
+      + lines.join('') + '<div class="tl tl-caret"><i>&gt;</i><span></span></div>';
+    let t = delay;
+    for (const el of $$('.tl', ttyBody)) {
+      const k = el.className.match(/tl-(\w+)/)[1];
+      t += calm ? 0 : GAP[k] ?? 200;
+      el.style.setProperty('--d', `${t}ms`);
+    }
+    void tty.offsetWidth;
+    tty.classList.add('show');
+  }
+  showTerm(0, calm ? 0 : 400);
   asksEl.innerHTML = ASKS.map((a, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(a.tab)}</button>`).join('');
   asksEl.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -125,7 +158,7 @@
     askEl.classList.remove('swap');
     void askEl.offsetWidth; // 重新触发淡入
     askEl.classList.add('swap');
-    showReply(askI, 160);
+    showTerm(askI, 120);
   });
 
   // ── 官方配色：「经典」主题里各类物料的盖子颜色（拓竹官方 PLA，和 src/core/themes.js 一致）──

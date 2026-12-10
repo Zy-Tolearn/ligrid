@@ -104,15 +104,14 @@
       </div>
 
       <figure class="wrap hero-shot">
-        <!-- AI 的回复：跟着上面选的需求换（site.js 的 ASKS） -->
-        <div class="reply" id="reply" aria-live="polite">
-          <div class="reply-head">
-            <span class="reply-av" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5c.5 3.3 1.9 5.1 5.5 6.5-3.6 1.4-5 3.2-5.5 6.5-.5-3.3-1.9-5.1-5.5-6.5 3.6-1.4 5-3.2 5.5-6.5z"/></svg></span>
-            <b>AI 助手</b><span class="reply-when">回复</span>
+        <!-- AI 助手在终端里干活的过程（示意）：跟着上面选的需求换（site.js 的 ASKS） -->
+        <div class="tty" id="tty" role="log" aria-label="AI 助手的终端（示意）">
+          <div class="tty-head" aria-hidden="true">
+            <span class="tty-dots"><i></i><i></i><i></i></span>
+            <span class="tty-title">~/ligrid</span>
+            <span class="tty-tag">示意</span>
           </div>
-          <p class="reply-say" id="replySay"></p>
-          <ul class="reply-rows" id="replyRows"></ul>
-          <p class="reply-ok" id="replyOk"></p>
+          <div class="tty-body" id="ttyBody"></div>
         </div>
         <img class="on-light" src="./assets/app-light.png" width="2560" height="1600" alt="栗格界面：A1 mini 贴片元件盒，选中 A·C2 电容盒并掀开翻盖">
         <img class="on-dark" src="./assets/app-dark.png" width="2560" height="1600" alt="栗格界面（深色）：A1 mini 贴片元件盒，选中 A·C2 电容盒并掀开翻盖" loading="lazy">

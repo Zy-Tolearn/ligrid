@@ -218,24 +218,52 @@ h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 620; }
 .community { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 24px 28px; border-radius: var(--r4); border: 1.5px dashed color-mix(in srgb, var(--text-3) 50%, transparent); }
 .community p { margin-top: 2px; font-size: 15px; color: var(--text-2); }
 
-/* ── 首页：AI 的回复，浮在界面截图左上角，跟着选的需求换 ── */
-.reply { position: absolute; z-index: 2; top: -56px; left: -28px; width: 392px; padding: 16px 18px 14px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), var(--sh-pop); text-align: left; }
-.reply-head { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 22px; }
-.reply-av { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; background: var(--brand); flex: none; }
-.reply-av svg { width: 13px; height: 13px; fill: #fff; }
-.reply-head b { font-weight: 620; }
-.reply-when { color: var(--text-3); font-size: 12px; }
-.reply-say { margin-top: 10px; font-size: 14px; line-height: 1.6; text-wrap: pretty; }
-.reply-rows { margin-top: 10px; display: grid; gap: 6px; }
-.reply-rows li { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13px; line-height: 20px; }
-.reply-rows .addr { padding: 4px 7px; font-size: 11.5px; min-width: 54px; text-align: center; }
-.reply-rows code { font: 550 12.5px var(--mono); white-space: nowrap; }
-.reply-rows .nm { min-width: 0; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.reply-ok { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 13px; line-height: 20px; color: var(--text-2); }
-.reply-ok::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 8.3 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
-/* 一行一行冒出来，像在打字回复 */
-.reply .st { opacity: 0; translate: 0 6px; transition: opacity .35s var(--ease), translate .35s var(--ease); transition-delay: var(--d, 0ms); }
-.reply.show .st { opacity: 1; translate: 0 0; }
+/* ── 首页：AI 助手的终端，浮在界面截图左上角，跟着选的需求换。两种主题里都是深色 ── */
+.tty {
+  --t-bg: #141518; --t-head: #1C1D21; --t-text: #E8E9EC; --t-dim: #8B8F97; --t-faint: #5D6168; --t-ok: #4CD18B; --t-addr: #7CC4FF;
+  position: absolute; z-index: 2; top: -56px; left: -28px; width: 456px; border-radius: 14px; overflow: hidden;
+  background: var(--t-bg); color: var(--t-text); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), var(--sh-pop);
+  text-align: left; font: 12.5px/20px var(--mono); font-feature-settings: "zero" 1;
+}
+.tty::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+.tty-head { position: relative; display: flex; align-items: center; height: 34px; padding: 0 12px; background: var(--t-head); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.tty-dots { display: flex; gap: 7px; }
+.tty-dots i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; }
+.tty-dots i:nth-child(2) { background: #FEBC2E; }
+.tty-dots i:nth-child(3) { background: #28C840; }
+.tty-title { position: absolute; left: 50%; translate: -50% 0; font-size: 12px; color: var(--t-dim); }
+.tty-tag { margin-left: auto; padding: 3px 7px; border-radius: 999px; font: 500 11px/1 var(--font); color: var(--t-dim); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.tty-body { padding: 14px 16px 16px; min-height: 300px; }
+/* 一行：左边一个记号（> 我说的 / ● 动作 / ⎿ 结果），右边内容 */
+.tl { display: flex; gap: 8px; min-width: 0; }
+.tl > i { flex: none; width: 12px; font-style: normal; text-align: center; }
+.tl > span { min-width: 0; }
+.tl-me { margin-bottom: 10px; color: var(--t-dim); }
+.tl-me > i { color: var(--brand); }
+.tl-me > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tty-att { color: var(--t-addr); }
+.tl-tool, .tl-say { margin-top: 6px; }
+.tl-tool > i { color: var(--t-ok); }
+.tl-tool > span, .tl-out > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-tool b { font-weight: 600; }
+.tl-tool em { font-style: normal; color: var(--t-dim); }
+.tl-out { padding-left: 8px; color: var(--t-dim); }
+.tl-out > i { color: var(--t-faint); }
+.tl-out.ok > span { color: var(--t-ok); }
+.tl-say > span { text-wrap: pretty; }
+/* 回复里的零件：位置码 + 栗格码 + 名字，三列对齐 */
+.tparts { display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 14px; margin-top: 4px; padding-left: 20px; }
+.tl-part { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.tl-part .pa { color: var(--t-addr); font-weight: 600; }
+.tl-part .pc { font-weight: 600; white-space: nowrap; }
+.tl-part .pn { color: var(--t-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-caret { margin-top: 10px; }
+.tl-caret > i { color: var(--brand); }
+.tl-caret > span { width: 7px; height: 15px; margin-top: 3px; background: var(--t-text); animation: tty-blink 1.1s steps(1) infinite; }
+@keyframes tty-blink { 50% { opacity: 0; } }
+/* 一行一行出来，像终端在跑 */
+.tty .tl { opacity: 0; transition: opacity .2s var(--ease); transition-delay: var(--d, 0ms); }
+.tty.show .tl { opacity: 1; }
 
 /* ── 能做什么：一格一样 ── */
 .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -341,9 +369,9 @@ h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 620; }
 
 /* ── 窄屏 ── */
 @media (max-width: 1279px) { .hero-grid i { display: none; } }
-@media (max-width: 1240px) { .reply { left: 16px; } }
+@media (max-width: 1240px) { .tty { left: 16px; } }
 @media (max-width: 960px) {
-  .reply { position: relative; top: auto; left: auto; width: auto; max-width: 520px; margin: 0 auto 18px; }
+  .tty { position: relative; top: auto; left: auto; width: auto; max-width: 560px; margin: 0 auto 18px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile.full { flex-direction: column; align-items: stretch; padding: 8px; }
   .tile.full .tile-copy { max-width: none; }
@@ -363,8 +391,9 @@ h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 620; }
   .tile.wide { grid-column: auto; }
   .tile-art { height: 200px; }
   .get { grid-template-columns: 1fr; }
-  .reply { padding: 14px 14px 12px; }
-  .reply-rows .nm { display: none; }
+  .tty { font-size: 11.5px; line-height: 19px; }
+  .tty-body { padding: 12px 12px 14px; min-height: 290px; }
+  .tparts { padding-left: 14px; column-gap: 10px; }
   .hero-meta { flex-direction: column; }
   .hero-meta i { display: none; }
   .legend { grid-template-columns: 1fr; }
@@ -382,4 +411,5 @@ h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 620; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; translate: none; }
+  .tl-caret > span { animation: none; }
 }
