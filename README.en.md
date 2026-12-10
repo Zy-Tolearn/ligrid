@@ -93,18 +93,18 @@ The code *is* the model: paste it into the app, type it in the CLI or say it to 
 
 ## Features
 
-- 🎛 **Figma-style editor**: layers, component library, property panel, grid-snapped dragging, undo/redo, light & dark themes.
-- 🧩 **Five modules**: divided bin `BX`, lid `LD` (plug / stackable / hinged), SMD tape holder `TP`, baseplate `BP`, custom pocket bin `CU`.
-- 🪝 **Hinged lids**: a 1.75 mm filament pin is the hinge. The lid stays open at about 103° and seals the dividers, so 0402 parts don't wander between compartments.
-- 🖨 **Bambu Lab, one click**: beds for 10 Bambu printers. Auto plate splitting (≤ 4 colours per plate, one AMS), AMS slots matched to the filament colours you have loaded, and an "Open in Bambu Studio" button.
-- 🧱 **IKEA SKÅDIS**: turn any baseplate into a pegboard shelf with flat-printed brackets. The self-test checks that the brackets slide in, hang clear of the board, and can't be pulled straight out.
-- 🏷 **Engraved labels**: `4k7`, `100n`, `SOT-23` on bin fronts and lid tops.
-- 🎨 **Official Bambu Lab PLA colours**: 55 Matte and Basic colours with the same values the AMS reports. Five colour themes colour each lid by what is inside the bin (resistors lemon yellow, capacitors ice blue, and so on).
-- 📂 **Click a bin to open it**: the lid flips open and each compartment shows what it holds and how many. In a drawer stack, click a lower bin and the bins above lift out of the way. `T` spreads out stacked bins, `⇧T` lays out every storage set side by side.
-- 📋 **Storage and parts in one place**: the left sidebar lists all your storage sets. Compartment labels are the parts list, so you can expand any bin to see what each compartment holds. Click a part to open its lid and light up its compartment, then record quantity, part number and project on the right. Filter by project or category, or search across every set. Give your AI assistant an LCSC order and it generates the bins and the parts list together (shipping details are never stored).
-- 💬 **Works with AI assistants**: send a photo, describe what you need. The assistant edits `projects/*.json` and the editor updates live. Claude Code reads [`CLAUDE.md`](CLAUDE.md); Codex and others read [`AGENTS.md`](AGENTS.md), which points to the same instructions.
-- 📦 **Single-file exe**: double-click, no Node required, fully offline.
-- ✅ **Self-tested geometry**: manifold checks plus interference checks for bin⇄plate, bin⇄bin, bin⇄lid, the full hinge swing and bracket insertion.
+- Figma-style editor: layers, component library, property panel, grid-snapped dragging, undo/redo, light & dark themes.
+- Five modules: divided bin `BX`, lid `LD` (plug / stackable / hinged), SMD tape holder `TP`, baseplate `BP`, custom pocket bin `CU`.
+- Hinged lids: a 1.75 mm filament pin is the hinge. The lid stays open at about 103° and seals the dividers, so 0402 parts don't wander between compartments.
+- Bambu Lab, one click: beds for 10 Bambu printers. Auto plate splitting (≤ 4 colours per plate, one AMS), AMS slots matched to the filament colours you have loaded, and an "Open in Bambu Studio" button.
+- IKEA SKÅDIS: turn any baseplate into a pegboard shelf with flat-printed brackets. The self-test checks that the brackets slide in, hang clear of the board, and can't be pulled straight out.
+- Engraved labels: `4k7`, `100n`, `SOT-23` on bin fronts and lid tops.
+- Official Bambu Lab PLA colours: 55 Matte and Basic colours with the same values the AMS reports. Five colour themes colour each lid by what is inside the bin (resistors lemon yellow, capacitors ice blue, and so on).
+- Click a bin to open it: the lid flips open and each compartment shows what it holds and how many. In a drawer stack, click a lower bin and the bins above lift out of the way. `T` spreads out stacked bins, `⇧T` lays out every storage set side by side.
+- Storage and parts in one place: the left sidebar lists all your storage sets. Compartment labels are the parts list, so you can expand any bin to see what each compartment holds. Click a part to open its lid and light up its compartment, then record quantity, part number and project on the right. Filter by project or category, or search across every set. Give your AI assistant an LCSC order and it generates the bins and the parts list together (shipping details are never stored).
+- Works with AI assistants: send a photo, describe what you need. The assistant edits `projects/*.json` and the editor updates live. Claude Code reads [`CLAUDE.md`](CLAUDE.md); Codex and others read [`AGENTS.md`](AGENTS.md), which points to the same instructions.
+- Single-file exe: double-click, no Node required, fully offline.
+- Self-tested geometry: manifold checks plus interference checks for bin⇄plate, bin⇄bin, bin⇄lid, the full hinge swing and bracket insertion.
 
 <table>
   <tr>
