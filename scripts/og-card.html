@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- 分享卡片 / GitHub 社交预览图（1280×640）的模板。
+     生成：npm run site 之后，服务开着时
+       cp scripts/og-card.html site/_og.html
+       node scripts/shot.mjs "http://127.0.0.1:5178/site/_og.html" site/og.png 1280 640 2500
+       rm site/_og.html
+     图片路径相对 site/。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face { font-family: "Geist"; src: url("./assets/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Geist Mono"; src: url("./assets/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1280px; height: 640px; overflow: hidden; }
+    body { position: relative; background: #EDEEF0; color: #1E1F22; font-family: "Geist", "PingFang SC", "Microsoft YaHei UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(30, 31, 34, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 31, 34, .07) 1px, transparent 1px); background-size: 42px 42px; background-position: 20px 26px; -webkit-mask-image: radial-gradient(ellipse 90% 90% at 70% 50%, #000 40%, transparent 100%); }
+    .bin { position: absolute; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(16, 18, 24, .1); }
+    .left { position: absolute; left: 72px; top: 64px; width: 600px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 52px; height: 52px; }
+    .brand b { font-size: 30px; font-weight: 700; letter-spacing: .04em; }
+    .brand span { font: 500 22px "Geist Mono", monospace; color: #85888F; }
+    h1 { margin-top: 44px; font-size: 64px; line-height: 1.16; font-weight: 700; letter-spacing: -.01em; }
+    .sub { margin-top: 22px; font-size: 22px; line-height: 1.6; color: #5E626A; }
+    .foot { position: absolute; left: 72px; bottom: 60px; display: flex; align-items: center; gap: 12px; }
+    .url { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border-radius: 999px; background: #1E1F22; color: #F2F3F5; font: 550 20px "Geist Mono", monospace; }
+    .url i { width: 12px; height: 12px; border-radius: 3px; background: #F2884A; }
+    .tag { padding: 10px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E3E4E7; font-size: 18px; font-weight: 600; color: #5E626A; }
+    .kit { position: absolute; right: -36px; top: 92px; width: 700px; filter: drop-shadow(0 26px 26px rgba(16, 18, 24, .22)); }
+    .code { position: absolute; right: 60px; bottom: 54px; padding: 12px 18px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #E3E4E7, 0 12px 32px -8px rgba(16, 18, 24, .25); font: 600 22px "Geist Mono", monospace; }
+    .code em { font-style: normal; color: #0A78C9; background: #E5F4FF; padding: 2px 8px; border-radius: 6px; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <i class="bin" style="left:1148px;top:26px;width:79px;height:37px;background:#AE96D4"></i>
+  <i class="bin" style="left:1232px;top:110px;width:79px;height:79px;background:#C2E189"></i>
+  <i class="bin" style="left:686px;top:26px;width:37px;height:37px;background:#E8AFCF"></i>
+  <div class="left">
+    <div class="brand"><img src="./assets/logo-mark.svg" alt=""><b>栗格</b><span>LiGrid</span></div>
+    <h1>对 AI 说一句话，<br>打印一整套收纳。</h1>
+    <p class="sub">参数化 Gridfinity 收纳：翻盖元件盒、物料记录、<br>拓竹一键分盘、IKEA 洞洞板。</p>
+  </div>
+  <img class="kit" src="./gallery/a1mini-smd.png" alt="">
+  <div class="code"><em>A·C2</em>BX-2x1x2-5x2.H</div>
+  <div class="foot"><span class="url"><i></i>zy-tolearn.github.io/ligrid</span><span class="tag">开源 MIT</span></div>
+</body>
+</html>

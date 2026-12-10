@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>栗格 LiGrid · 对 AI 说一句话，打印一整套收纳</title>
   <meta name="description" content="栗格是参数化的 Gridfinity 兼容收纳系统。把一句话发给你的 AI 助手，它读 skill.md、装好工具，按你的元件和打印机出能直接打印的模型。">
+  <meta name="theme-color" content="#EDEEF0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://zy-tolearn.github.io/ligrid/">
+  <!-- 分享卡片（微信、QQ、B 站动态、X）：图是 1280×640，scripts/og-card.html 生成 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="栗格 LiGrid">
+  <meta property="og:title" content="栗格 LiGrid · 对 AI 说一句话，打印一整套收纳">
+  <meta property="og:description" content="参数化 Gridfinity 收纳：翻盖元件盒、物料记录、拓竹一键分盘。把一句话发给你的 AI 助手就能开始，开源 MIT。">
+  <meta property="og:url" content="https://zy-tolearn.github.io/ligrid/">
+  <meta property="og:image" content="https://zy-tolearn.github.io/ligrid/og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg">
+  <link rel="apple-touch-icon" href="./assets/logo-mark.svg">
   <link rel="preload" href="./assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -23,14 +38,16 @@
   <link rel="stylesheet" href="./site.css">
 </head>
 <body>
+  <a class="skip" href="#start">跳到正文</a>
   <header class="nav" id="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="栗格 LiGrid">
+      <a class="brand" href="#top" aria-label="栗格 LiGrid 首页">
         <img src="./assets/logo-mark.svg" width="26" height="26" alt="">
         <b>栗格</b><span>LiGrid</span>
       </a>
       <nav class="nav-links" aria-label="页内导航">
         <a href="#start">开始</a>
+        <a href="#features">能做什么</a>
         <a href="#models">官方模型</a>
         <a href="#share">分享</a>
       </nav>
@@ -41,7 +58,7 @@
         </button>
         <a class="btn line" data-gh="" href="#" rel="noopener">
           <svg class="i fill" viewBox="0 0 16 16"><path d="M8 .9a7.1 7.1 0 0 0-2.25 13.84c.36.06.49-.15.49-.34v-1.3c-1.98.43-2.4-.84-2.4-.84-.32-.82-.79-1.04-.79-1.04-.65-.44.05-.43.05-.43.71.05 1.09.73 1.09.73.63 1.09 1.66.77 2.07.59.06-.46.25-.77.45-.95-1.58-.18-3.24-.79-3.24-3.51 0-.78.28-1.41.73-1.91-.07-.18-.32-.9.07-1.88 0 0 .6-.19 1.95.73a6.8 6.8 0 0 1 3.56 0c1.35-.92 1.95-.73 1.95-.73.39.98.14 1.7.07 1.88.46.5.73 1.13.73 1.91 0 2.73-1.66 3.33-3.25 3.5.26.22.48.65.48 1.31v1.94c0 .19.13.41.49.34A7.1 7.1 0 0 0 8 .9z"/></svg>
-          GitHub
+          <span class="gh-label">GitHub</span>
         </a>
       </div>
     </div>
@@ -75,8 +92,8 @@
             </button>
           </div>
           <div class="prompt-body">
-          <p class="prompt-text"><span class="p-fixed">读一下 <a id="skillUrl" href="./skill.md">skill.md</a>，然后</span><span class="p-ask" id="promptAsk">帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。</span></p>
-          <p class="prompt-hint" id="promptHint" hidden></p>
+            <p class="prompt-text"><span class="p-fixed">读一下 <a id="skillUrl" href="./skill.md">skill.md</a>，然后</span><span class="p-ask" id="promptAsk">帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。</span></p>
+            <p class="prompt-hint" id="promptHint" hidden></p>
           </div>
           <div class="prompt-foot">
             <span>换个需求</span>
@@ -87,6 +104,16 @@
       </div>
 
       <figure class="wrap hero-shot">
+        <!-- AI 的回复：跟着上面选的需求换（site.js 的 ASKS） -->
+        <div class="reply" id="reply" aria-live="polite">
+          <div class="reply-head">
+            <span class="reply-av" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5c.5 3.3 1.9 5.1 5.5 6.5-3.6 1.4-5 3.2-5.5 6.5-.5-3.3-1.9-5.1-5.5-6.5 3.6-1.4 5-3.2 5.5-6.5z"/></svg></span>
+            <b>AI 助手</b><span class="reply-when">回复</span>
+          </div>
+          <p class="reply-say" id="replySay"></p>
+          <ul class="reply-rows" id="replyRows"></ul>
+          <p class="reply-ok" id="replyOk"></p>
+        </div>
         <img class="on-light" src="./assets/app-light.png" width="2560" height="1600" alt="栗格界面：A1 mini 贴片元件盒，选中 A·C2 电容盒并掀开翻盖">
         <img class="on-dark" src="./assets/app-dark.png" width="2560" height="1600" alt="栗格界面（深色）：A1 mini 贴片元件盒，选中 A·C2 电容盒并掀开翻盖" loading="lazy">
       </figure>
@@ -139,12 +166,74 @@
       </div>
     </section>
 
-    <!-- ── B · 官方模型 ── -->
-    <section class="section" id="models">
+    <!-- ── B · 能做什么 ── -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker"><b>B</b>能做什么</p>
+          <h2>收纳、物料、打印，<br>在一个地方管</h2>
+          <p class="sec-sub">下面每一样，AI 都能替你操作；你也可以在界面里自己点。</p>
+        </header>
+        <div class="bento">
+          <article class="tile wide reveal">
+            <div class="tile-art shot">
+              <img class="on-light" src="./assets/feat-mats.jpg" width="1480" height="560" alt="界面截图：点开 A·C2 电容盒，盖子掀开，每格浮出容值和数量" loading="lazy">
+              <img class="on-dark" src="./assets/feat-mats-dark.jpg" width="1480" height="560" alt="界面截图（深色）：点开 A·C2 电容盒，每格浮出容值和数量" loading="lazy">
+            </div>
+            <div class="tile-copy">
+              <h3>分格标签就是物料</h3>
+              <p>点一下盒子，盖子掀开，每格浮出装的什么、还剩多少。按项目、按种类筛，跨所有收纳找 10k 在哪。</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <div class="tile-art bed"><img src="./gallery/parts/bx-hinge.png" width="440" height="300" alt="翻盖十格盒，盖子掀开" loading="lazy"></div>
+            <div class="tile-copy">
+              <h3>翻盖合页</h3>
+              <p>1.75 mm 耗材当销子，掀到约 103° 自己立住。盖底压住隔板，0402 散料不串格。</p>
+            </div>
+          </article>
+          <article class="tile ink reveal">
+            <div class="tile-art shot shot-plates"><img src="./assets/feat-plates.png" width="557" height="443" alt="打印页截图：第 3、4 盘的零件排布和每盘要换的耗材槽" loading="lazy"></div>
+            <div class="tile-copy">
+              <h3>拓竹一键分盘</h3>
+              <p>10 款机型，按热床自动分盘、每盘不超过 4 色；读 Bambu Studio 里的耗材，给每盘配 AMS 槽位。</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <div class="tile-art bed"><img src="./gallery/parts/bp-skadis.png" width="440" height="300" alt="洞洞板层板和挂架" loading="lazy"></div>
+            <div class="tile-copy">
+              <h3>挂上洞洞板</h3>
+              <p>底板一键变 IKEA SKÅDIS 层板，挂架平躺打印。自检会验证插得进、挂得稳、拔不出。</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <div class="tile-art swatch-art" id="swatches" aria-hidden="true"></div>
+            <div class="tile-copy">
+              <h3>拓竹官方配色</h3>
+              <p>55 种官方 PLA 色，和 AMS 读到的色值一致。盖子按盒里装的东西自动配色。</p>
+            </div>
+          </article>
+          <article class="tile full reveal" id="download">
+            <div class="tile-copy">
+              <h3>装在你自己的电脑上</h3>
+              <p>不用注册，不传云端，项目文件就在你手边。AI 会帮你装源码版；不想用命令行，就下载安装包双击打开。</p>
+            </div>
+            <div class="get">
+              <a class="get-btn" data-gh="releases/latest" href="#" rel="noopener"><b>Windows</b><span>ligrid.exe，双击打开</span></a>
+              <a class="get-btn" data-gh="releases/latest" href="#" rel="noopener"><b>Linux</b><span>rpm / deb · x86_64</span></a>
+              <a class="get-btn" data-gh="" href="#" rel="noopener"><b>源码</b><span>Node.js 20.10+</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── C · 官方模型 ── -->
+    <section class="section panel" id="models">
       <div class="wrap">
         <header class="sec-head split reveal">
           <div>
-            <p class="kicker"><b>B</b>官方模型</p>
+            <p class="kicker"><b>C</b>官方模型</p>
             <h2>挑一套，照着做</h2>
             <p class="sec-sub">栗子工作室维护，每一套都通过了栗格的项目检查：没有重叠、不超出底板、放得进热床。点开看清单，或者复制一句话让 AI 照着做、再改成你的元件。</p>
           </div>
@@ -168,40 +257,41 @@
       </div>
     </section>
 
-    <!-- ── C · 分享 ── -->
-    <section class="section panel" id="share">
+    <!-- ── D · 分享 ── -->
+    <section class="section" id="share">
       <div class="wrap share">
         <div class="share-copy reveal">
-          <p class="kicker"><b>C</b>分享<span class="soon">开发中</span></p>
+          <p class="kicker"><b>D</b>分享</p>
           <h2>把你的收纳<br>传上来</h2>
-          <p class="sec-sub">一套收纳就是一个几 KB 的项目文件。在栗格里点「分享」，剩下的交给 GitHub：不用打包 STL，也不用自己截图。</p>
+          <p class="sec-sub">一套收纳就是一个几 KB 的项目文件。贴进 GitHub 上的分享表单就行：不用打包 STL，也不用自己截图。</p>
           <ul class="notes">
             <li>需要一个 GitHub 账号</li>
-            <li>物料的数量、所属项目默认不上传，只留分格标签</li>
-            <li>每一套都由维护者看过再上架</li>
+            <li>和栗格一样，以 MIT 许可分享</li>
+            <li>每一套都由维护者检查过再上架</li>
           </ul>
-          <a class="btn primary lg" data-gh="issues" href="#" rel="noopener">去 GitHub 看看<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="btn primary lg" data-gh="issues/new?template=share.yml" href="#" rel="noopener">填写分享表单<svg class="i" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <p class="share-later">应用里一键分享正在做，做好以后第 1、2 步会合成一下点击。</p>
         </div>
         <ol class="flow">
           <li class="reveal">
-            <span class="addr">C·A1</span>
+            <span class="addr">D·A1</span>
             <div>
-              <h3>在栗格里点「分享」</h3>
-              <p>项目被压成一小段文字，带上名称、说明和打印机。</p>
+              <h3>找到项目文件</h3>
+              <p>栗格顶栏写着「已保存 · projects/<i>名字</i>.json」，就是它。鼠标停在左上角的栗格图标上，能看到项目目录在哪。</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="addr">C·A2</span>
+            <span class="addr">D·A2</span>
             <div>
-              <h3>浏览器打开一张填好的 Issue</h3>
-              <p>检查一下名称和说明，点提交。</p>
+              <h3>贴进分享表单</h3>
+              <p>写上名称、说明和打印机。物料的数量、型号、价格不想公开的，删掉再贴，分格标签留着就够了。</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="addr">C·A3</span>
+            <span class="addr">D·A3</span>
             <div>
-              <h3>机器人自动检查、出预览图</h3>
-              <p>和你本机跑的是同一条命令，结果回在 Issue 里。</p>
+              <h3>检查、出预览图</h3>
+              <p>维护者跑一遍和你本机相同的检查、出预览图；有问题会在 Issue 里回复你。</p>
               <pre class="term mono" aria-label="ligrid check 的输出"><span class="t-dim">$ ligrid check a1mini-smd.json</span>
 A        BP-4x4           168.0×168.0×5.0
 A·A1     BX-2x1x2-5x2.H   83.5×41.5×16.0
@@ -211,10 +301,10 @@ A·A1     BX-2x1x2-5x2.H   83.5×41.5×16.0
             </div>
           </li>
           <li class="reveal">
-            <span class="addr">C·A4</span>
+            <span class="addr">D·A4</span>
             <div>
-              <h3>合并后出现在这一页</h3>
-              <p>谁都可以下载，或者让 AI 照着做。</p>
+              <h3>上架</h3>
+              <p>出现在这一页的社区模型里。谁都可以下载，或者让 AI 照着做。</p>
             </div>
           </li>
         </ol>
@@ -231,11 +321,12 @@ A·A1     BX-2x1x2-5x2.H   83.5×41.5×16.0
       <nav class="foot-links" aria-label="更多">
         <a data-gh="" href="#" rel="noopener">GitHub</a>
         <a data-gh="blob/main/docs/SPEC.md" href="#" rel="noopener">完整规范</a>
-        <a data-gh="releases" href="#" rel="noopener">下载</a>
+        <a data-gh="releases/latest" href="#" rel="noopener">下载</a>
+        <a data-gh="issues" href="#" rel="noopener">反馈</a>
         <a href="./skill.md">skill.md</a>
         <a href="https://space.bilibili.com/3747575941302789" rel="noopener">B 站</a>
       </nav>
-      <p class="fine">栗子工作室 Lzi 出品，MIT 许可。Gridfinity 由 Zack Freedman 设计。IKEA、SKÅDIS 是 Inter IKEA Systems B.V. 的商标；Bambu Lab、Bambu Studio 是拓竹科技的商标。栗格是独立的开源项目，与它们没有关联。</p>
+      <p class="fine"><span>栗子工作室 Lzi 出品，MIT 许可。Gridfinity 由 Zack Freedman 设计。IKEA、SKÅDIS 是 Inter IKEA Systems B.V. 的商标；Bambu Lab、Bambu Studio、AMS 是拓竹科技的商标。栗格是独立的开源项目，与它们没有关联。</span></p>
     </div>
   </footer>
 

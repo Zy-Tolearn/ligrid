@@ -60,15 +60,59 @@
   onScroll();
 
   // ── 首页那句话 ──
+  // reply：AI 大概会怎么回（示意）。栗格码、数量取自官方模型和示例收纳，不是编的
   const ASKS = [
-    { tab: '阻容元件盒', ask: '帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。' },
-    { tab: '照着实物做', ask: '给照片里这把镊子做个定制盒，旁边那枚 1 元硬币是参照。', hint: '把照片一起发过去' },
-    { tab: '挂上洞洞板', ask: '把我的贴片元件盒整套挂到 IKEA SKÅDIS 洞洞板上，然后开始打印。' },
-    { tab: '按订单分盒', ask: '按这张立创订单做收纳，每一格标上物料。', hint: '把订单 .xls 一起发过去，收货信息不会写进项目' },
+    {
+      tab: '阻容元件盒', ask: '帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。',
+      reply: {
+        say: '写好了，两个翻盖盒各 10 格，盖面刻上了阻值和容值。',
+        rows: [['A·A1', 'BX-2x1x2-5x2.H', '电阻 0402'], ['A·C1', 'BX-2x1x2-5x2.H', '电容 0402'], ['A', 'BP-4x4', '底板']],
+        ok: '检查没有问题，A1 mini 一盘打完底板',
+      },
+    },
+    {
+      tab: '照着实物做', ask: '给照片里这把镊子做个定制盒，旁边那枚 1 元硬币是参照。', hint: '把照片一起发过去',
+      reply: {
+        say: '按 1 元硬币 ⌀25 mm 换算，镊子约 115 × 9 mm。挖了两条槽，中间留一个取物指槽。',
+        rows: [['T·A1', 'CU-3x1x3', '镊子 · 槽深 9 mm']],
+        ok: '检查没有问题。要贴合得更紧，给我一个卡尺读数',
+      },
+    },
+    {
+      tab: '挂上洞洞板', ask: '把我的贴片元件盒整套挂到 IKEA SKÅDIS 洞洞板上，然后开始打印。',
+      reply: {
+        say: '底板换成了洞洞板层板，挂架平躺另打，已经按热床分好盘。',
+        rows: [['W', 'BP-4x2.K', '层板'], ['W', '洞洞板挂架', '× 2，平躺打印']],
+        ok: '已在 Bambu Studio 打开第 1 盘',
+      },
+    },
+    {
+      tab: '按订单分盒', ask: '按这张立创订单做收纳，每一格标上物料。', hint: '把订单 .xls 一起发过去，收货信息不会写进项目',
+      reply: {
+        say: '订单里 17 种物料，按封装分进 5 个翻盖盒，每格标上了值。',
+        rows: [['B·A1', 'BX-1x1x3-2x2.H', '电阻 0402'], ['B·C1', 'BX-2x1x3-3x2.H', '电容'], ['B·C2', 'BX-2x2x3.H', 'LED 编带卷']],
+        ok: '17 种都放好了，收货信息没有写进项目',
+      },
+    },
   ];
   const skillUrl = $('#skillUrl'), askEl = $('#promptAsk'), hintEl = $('#promptHint'), asksEl = $('#asks');
   skillUrl.textContent = SKILL;
   let askI = 0;
+
+  // AI 的回复：换需求时一行一行重新冒出来
+  const replyEl = $('#reply');
+  function showReply(i, delay = 0) {
+    const r = ASKS[i].reply;
+    replyEl.classList.remove('show');
+    $('#replySay').textContent = r.say;
+    $('#replyRows').innerHTML = r.rows.map(([a, c, n]) => `<li class="st"><span class="addr">${esc(a)}</span><code>${esc(c)}</code><span class="nm">${esc(n)}</span></li>`).join('');
+    $('#replyOk').textContent = r.ok;
+    const parts = [$('.reply-head', replyEl), $('#replySay'), ...$$('#replyRows li'), $('#replyOk')];
+    parts.forEach((el, k) => { el.classList.add('st'); el.style.setProperty('--d', `${delay + k * 110}ms`); });
+    void replyEl.offsetWidth;
+    replyEl.classList.add('show');
+  }
+  showReply(0, calm ? 0 : 500);
   asksEl.innerHTML = ASKS.map((a, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(a.tab)}</button>`).join('');
   asksEl.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -81,7 +125,12 @@
     askEl.classList.remove('swap');
     void askEl.offsetWidth; // 重新触发淡入
     askEl.classList.add('swap');
+    showReply(askI, 160);
   });
+
+  // ── 官方配色：「经典」主题里各类物料的盖子颜色（拓竹官方 PLA，和 src/core/themes.js 一致）──
+  const LIDS = [['电阻', '#F7D959'], ['电容', '#A3D8E1'], ['电感', '#C2E189'], ['LED', '#E8AFCF'], ['二极管', '#DE4343', 1], ['晶体管', '#AE96D4'], ['芯片', '#9B9EA0'], ['晶振', '#F99963'], ['保险丝', '#B15533', 1], ['连接器', '#56B7E6'], ['开关', '#61C680'], ['其他', '#CBC6B8']];
+  $('#swatches').innerHTML = LIDS.map(([n, k, dk]) => `<span class="lid${dk ? ' dk' : ''}" style="--k:${k}">${n}</span>`).join('');
   $('#copyPrompt').addEventListener('click', async (e) => flash(e.currentTarget, await copy(`读一下 ${SKILL}，然后${ASKS[askI].ask}`)));
 
   // ── 栗格码拆解：悬停 / 聚焦 / 点按高亮对应的一段；没人碰的时候自己轮播 ──

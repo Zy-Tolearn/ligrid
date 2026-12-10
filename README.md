@@ -7,12 +7,14 @@
 <p align="center"><i>一格一物，栗栗在目</i></p>
 
 <p align="center">
-  <b>给每个零件起个名字的参数化收纳系统</b><br>
-  Gridfinity 兼容 · 浏览器里拖拽设计 · 一键送进 Bambu Studio · 对 AI 助手说一句话就出模型<br>
+  <b>对 AI 说一句话，打印一整套收纳。</b><br>
+  参数化 Gridfinity 收纳：翻盖元件盒、物料记录、拓竹一键分盘、IKEA 洞洞板<br>
   <sub>栗子工作室 Lzi 出品 · <a href="https://space.bilibili.com/3747575941302789">B 站</a></sub>
 </p>
 
 <p align="center">
+  <a href="https://github.com/Zy-Tolearn/ligrid/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Zy-Tolearn/ligrid/ci.yml?branch=main&label=%E8%87%AA%E6%A3%80" alt="自检"></a>
+  <a href="https://zy-tolearn.github.io/ligrid/"><img src="https://img.shields.io/badge/%E6%A8%A1%E5%9E%8B%E7%AB%99-zy--tolearn.github.io%2Fligrid-F2884A" alt="模型站"></a>
   <img src="https://img.shields.io/badge/license-MIT-0D99FF" alt="MIT">
   <img src="https://img.shields.io/badge/node-%E2%89%A520.10-3C873A" alt="Node ≥ 20.10">
   <img src="https://img.shields.io/badge/Gridfinity-compatible-F2884A" alt="Gridfinity compatible">
@@ -21,11 +23,12 @@
 </p>
 
 <p align="center">
-  <a href="https://zy-tolearn.github.io/ligrid/">模型站</a> ·
-  <a href="README.en.md">English</a> ·
-  <a href="#快速开始">快速开始</a> ·
+  <a href="https://zy-tolearn.github.io/ligrid/"><b>模型站</b></a> ·
+  <a href="#一句话开始">一句话开始</a> ·
+  <a href="#快速开始">下载安装</a> ·
   <a href="docs/SPEC.md">完整规范</a> ·
-  <a href="CHANGELOG.md">更新日志</a>
+  <a href="CHANGELOG.md">更新日志</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
@@ -36,6 +39,45 @@
 </p>
 
 > **状态**：v0.4 · 全部几何通过流形检查和装配干涉检查（`npm test`）。翻盖合页和 SKÅDIS 挂架正在做实物打印验证，欢迎在 Issues 里贴你的打印照片和卡尺读数。
+
+## 一句话开始
+
+把下面这句话发给能在你电脑上跑命令的 AI 助手（Claude Code、Codex、Cursor 都行），需求换成你自己的：
+
+```text
+读一下 https://zy-tolearn.github.io/ligrid/skill.md，然后帮我做一套 0402 阻容的收纳盒：10 种阻值、10 种容值，配翻盖。我的打印机是 A1 mini。
+```
+
+它会先读 [`skill.md`](https://zy-tolearn.github.io/ligrid/skill.md) 把栗格装好，再写项目文件、跑自检、出预览图，最后回你每个零件的 `位置码 + 栗格码`：
+
+```
+A·A1   BX-2x1x2-5x2.H   电阻 0402
+A·C1   BX-2x1x2-5x2.H   电容 0402
+A      BP-4x4           底板 · A1 mini 一盘打完
+```
+
+别的说法也行：
+
+- 「给照片里这把镊子做个定制盒，旁边那枚 1 元硬币是参照。」（把照片一起发过去）
+- 「把我的贴片元件盒整套挂到 IKEA SKÅDIS 洞洞板上，然后开始打印。」
+- 「按这张立创订单做收纳，每一格标上物料。」（把订单 .xls 一起发过去，收货信息不会写进项目）
+
+## 官方模型
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://zy-tolearn.github.io/ligrid/#kit=a1mini-smd"><img src="https://zy-tolearn.github.io/ligrid/gallery/a1mini-smd.png" alt="A1 mini 元件盒"></a></td>
+    <td width="33%" align="center"><a href="https://zy-tolearn.github.io/ligrid/#kit=skadis-wall"><img src="https://zy-tolearn.github.io/ligrid/gallery/skadis-wall.png" alt="洞洞板工作台"></a></td>
+    <td width="33%" align="center"><a href="https://zy-tolearn.github.io/ligrid/#kit=smd-drawer-a"><img src="https://zy-tolearn.github.io/ligrid/gallery/smd-drawer-a.png" alt="贴片抽屉 A"></a></td>
+  </tr>
+  <tr>
+    <td><b>A1 mini 元件盒</b><br><sub>4×4 一盘打完 · 10 个翻盖盒 · 70 格<br><code>BP-4x4</code> · A1 mini</sub></td>
+    <td><b>洞洞板工作台</b><br><sub>挂在 IKEA SKÅDIS 上的 4×2 层板<br><code>BP-4x2.K</code> · A1</sub></td>
+    <td><b>贴片抽屉 A</b><br><sub>电阻、电容、LED、编带、镊子<br><code>BP-5x6</code> · A1</sub></td>
+  </tr>
+</table>
+
+在[模型站](https://zy-tolearn.github.io/ligrid/#models)点开能看立体和顶视、零件清单，下载项目文件，或者复制一句话让 AI 照着做。项目文件也在 [`examples/`](examples/) 里。
 
 ## 为什么是「栗格」
 
@@ -54,7 +96,7 @@ A·C2   BX-2x1x2-5x2.H
 └──────────────────── 底板 A
 ```
 
-栗格码就是模型本身：贴进界面、敲进命令行、或者念给 Claude 听，出来的都是同一个零件。`A·C2-7` 再往下精确到第 7 个小格（小键盘顺序）。
+栗格码就是模型本身：贴进界面、敲进命令行、或者念给 AI 助手听，出来的都是同一个零件。`A·C2-7` 再往下精确到第 7 个小格（小键盘顺序）。
 
 ## 特性
 
@@ -66,19 +108,19 @@ A·C2   BX-2x1x2-5x2.H
 - 🏷 **标签刻字**：阻值、容值直接刻在盒面或盖面（`4k7`、`100n`、`SOT-23`…）。
 - 🎨 **拓竹官方 PLA 配色**：55 种哑光 / 基础色，色值和 AMS 一致；五套配色主题，一键按盒里装的东西给盖子配色（电阻柠檬黄、电容冰蓝…）。
 - 📂 **点盒子就开盖**：盖子掀开，每一格浮出装的什么、有多少；抽屉里叠着的盒子，点下面那个，上面的整摞抬起来。`T` 把叠着的摊开，`⇧T` 把所有收纳摆在一起看。
-- 📋 **收纳和物料一起管**：左侧列出你所有的收纳；分格标签就是物料，每个盒子展开就能看到各格放了什么。点一条物料，3D 里掀开盒盖、点亮那一格，右边填数量、型号、用在哪个项目；按项目、种类筛选，也能跨全部收纳找东西。发一张立创订单给 Claude Code，它会把收纳和物料一起生成（收货信息不会存进项目）。
-- 💬 **对 Claude Code 说话就出模型**：拍张照片、说一句需求，Claude 改 `projects/*.json`，界面实时刷新。
+- 📋 **收纳和物料一起管**：左侧列出你所有的收纳；分格标签就是物料，每个盒子展开就能看到各格放了什么。点一条物料，3D 里掀开盒盖、点亮那一格，右边填数量、型号、用在哪个项目；按项目、种类筛选，也能跨全部收纳找东西。把立创订单发给 AI 助手，它会把收纳和物料一起生成（收货信息不会存进项目）。
+- 💬 **对 AI 助手说话就出模型**：拍张照片、说一句需求，助手改 `projects/*.json`，界面实时刷新。
 - 📦 **单文件 exe**：双击就用，不用装 Node，全程离线。
 - ✅ **每次改动都自检**：流形检查 + 盒⇄底板、盒⇄盒、盒⇄盖、合页全程、挂架插拔的干涉检查。
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/images/feat-mats.jpg" alt="点开电容盒，每格浮出容值和数量"><br><sub><b>点盒子就开盖</b> · 每格浮出装的什么、还剩多少</sub></td>
     <td width="50%"><img src="docs/images/dark-print.png" alt="深色主题 · 打印页"><br><sub><b>打印页</b> · 预检、分盘缩略图、每盘耗材槽、在 Bambu 打开</sub></td>
-    <td width="50%"><img src="docs/images/skadis.png" alt="IKEA SKÅDIS 层板"><br><sub><b>洞洞板层板</b> · 半透明的是 SKÅDIS 示意，挂架另出打印件</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/images/skadis.png" alt="IKEA SKÅDIS 层板"><br><sub><b>洞洞板层板</b> · 半透明的是 SKÅDIS 示意，挂架另出打印件</sub></td>
     <td width="50%"><img src="docs/images/wizard.png" alt="底板向导"><br><sub><b>底板向导</b> · 选放在哪、用哪台打印机，生成一次打得完的底板</sub></td>
-    <td width="50%"><img src="docs/images/tour.png" alt="新手教程"><br><sub><b>新手教程</b> · 第一次打开时带你点一遍</sub></td>
   </tr>
 </table>
 
@@ -107,7 +149,7 @@ sudo alien -i -k ligrid-*.x86_64.rpm       # Ubuntu 上装 rpm（先 sudo apt in
 需要 [Node.js](https://nodejs.org/) 20.10 以上。
 
 ```bash
-# 先在仓库页面点 Code → Download ZIP 解压（或 git clone），然后进入目录
+git clone https://github.com/Zy-Tolearn/ligrid.git && cd ligrid
 npm install
 npm start          # 打开 http://127.0.0.1:5178/app/
 ```
@@ -134,9 +176,12 @@ Windows 也可以直接双击 `启动.bat`。第一次启动会放一个示例�
 
 标记：`H` 翻盖 · `M` 磁铁 · `N` 无堆叠唇 · `P` 无标签台 · `S` 叠放盖 · `L` 编带架加唇 · `K` 挂 SKÅDIS。完整规则见 [docs/SPEC.md](docs/SPEC.md)。
 
-## 和 Claude Code 一起用
+## 和 AI 助手一起用
 
-在项目目录里打开 [Claude Code](https://claude.com/claude-code)，直接说需求：
+两种用法，效果一样：
+
+- **不用先装**：把[一句话开始](#一句话开始)那句发给助手，它读 `skill.md`，自己 clone、安装、跑自检。
+- **已经有这个目录**：在目录里打开助手直接说需求。Claude Code 读 [`CLAUDE.md`](CLAUDE.md)，Codex 这类读 [`AGENTS.md`](AGENTS.md)，两份指向同一套工作说明。
 
 > 帮我做一个放 0603 电容的盒子，10 种容值，放在 A 板第二排最右边，配蓝色翻盖。
 
@@ -144,9 +189,7 @@ Windows 也可以直接双击 `启动.bat`。第一次启动会放一个示例�
 
 > 我打印机是 A1 mini，整套挂到洞洞板上，然后开始打印。
 
-不在这个目录里、或者用的是别的 AI 助手（Codex、Cursor 这类能在你电脑上跑命令的）也可以：把[模型站](https://zy-tolearn.github.io/ligrid/)首页那句话发给它，它会读 `skill.md` 自己装好栗格。[`AGENTS.md`](AGENTS.md) 指向同一份工作说明。
-
-Claude 按 [`CLAUDE.md`](CLAUDE.md) 的规矩干活：认物体 → 有参照物就换算尺寸、没有就先问卡尺读数 → 选模块、算格数 → 写进 `projects/*.json` → 自检、看预览图 → 回复 `位置码 + 栗格码`。界面开着的话，改动立刻出现在屏幕上。
+助手按同一套规矩干活：认物体 → 有参照物就换算尺寸、没有就先问卡尺读数 → 选模块、算格数 → 写进 `projects/*.json` → 自检、看预览图 → 回复 `位置码 + 栗格码`。界面开着的话，改动立刻出现在屏幕上。
 
 ## 打印
 
@@ -176,6 +219,12 @@ node cli/ligrid.mjs theme   projects/徽章.json morandi                        
 
 全局安装后可以直接用 `ligrid`（`npm link`）。输出在 `out/`，STL / 3MF 已经是打印姿态。
 
+## 分享你的收纳
+
+一套收纳就是一个几 KB 的项目文件。打开[分享表单](../../issues/new?template=share.yml)，写上名称、说明和打印机，把 `projects/<名字>.json` 的内容贴进去。维护者跑一遍和你本机相同的检查、出预览图，没问题就放进模型站的社区模型。
+
+物料的数量、型号、价格不想公开的，删掉再贴，分格标签留着就够了。应用里的一键分享正在做。
+
 ## 项目结构
 
 ```
@@ -185,11 +234,11 @@ src/node/     Node 专用：无头渲染、Bambu Studio 探测、开窗口
 src/host/     Windows 窗口外壳（WebView2，C#，打包时用系统自带的 csc 编译）
 cli/          ligrid 命令行
 test/         自检：流形 + 装配干涉 + 分盘导出
-scripts/      截图、组件缩略图、exe 和 Linux 安装包打包
+scripts/      截图、组件缩略图、模型站、exe 和 Linux 安装包打包
 examples/     示例项目（也是模型站的官方模型）
 site/         模型站（GitHub Pages）：首页引导、skill.md、官方模型画廊
 docs/         规范与截图
-CLAUDE.md     给 Claude Code 的工作说明（AGENTS.md 把别的 AI 助手也指到这里）
+CLAUDE.md     AI 助手的工作说明（Claude Code 读它；AGENTS.md 把别的助手也指到这里）
 ```
 
 ## 开发

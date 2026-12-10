@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这一格是空的 · 栗格 LiGrid</title>
+  <script>
+    // GitHub Pages 的 404 对任何路径都生效，相对路径会跟着错的路径走：把基准定到站点根
+    (function () {
+      var root = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/site/';
+      document.write('<base href="' + root + '">');
+      var t = 'system';
+      try { t = localStorage.getItem('ligrid.theme') || 'system'; } catch (e) {}
+      var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .lost { min-height: 100dvh; display: grid; place-items: center; padding: 40px 20px; text-align: center; }
+    .lost-grid { display: grid; grid-template-columns: repeat(4, 42px); gap: 6px; justify-content: center; margin-bottom: 36px; }
+    .lost-grid i { height: 42px; border-radius: 10px; background: var(--k, var(--panel)); box-shadow: inset 0 0 0 1px var(--line), inset 0 1.5px 0 rgba(255, 255, 255, .45); }
+    .lost-grid i.gone { background: none; box-shadow: inset 0 0 0 1.5px var(--text-3); outline: 0; border: 0; opacity: .55; background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+    .lost h1 { margin-top: 0; font-size: clamp(1.75rem, 5vw, 2.75rem); }
+    .lost p { margin: 14px auto 0; max-width: 420px; color: var(--text-2); }
+    .lost .addr { margin-bottom: 18px; }
+    .lost .btns { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <div class="lost-grid" aria-hidden="true">
+        <i style="--k:#F7D959"></i><i style="--k:#A3D8E1"></i><i style="--k:#E8AFCF"></i><i style="--k:#C2E189"></i>
+        <i style="--k:#AE96D4"></i><i class="gone"></i><i style="--k:#F99963"></i><i style="--k:#9B9EA0"></i>
+      </div>
+      <span class="addr">404 · B2</span>
+      <h1>这一格是空的</h1>
+      <p>你要找的页面不在这里。可能是链接写错了，或者它已经挪到别的格子。</p>
+      <div class="btns">
+        <a class="btn primary lg" href="./">回到首页</a>
+        <a class="btn line lg" href="./#models">看官方模型</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

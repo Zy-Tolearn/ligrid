@@ -7,6 +7,9 @@
 ### 模型站
 - 新增模型站 `site/`（GitHub Pages，https://zy-tolearn.github.io/ligrid/）：首页是一句可以直接发给 AI 助手的话，它读 `skill.md` 就能装好栗格、按需求出模型；下面是官方模型（`examples/` 里的整套收纳 + 组件库单件），点开看零件清单、下载项目文件。`npm run site` 生成画廊，推到 main 自动发布。
 - 新增 `AGENTS.md`：别的 AI 助手也读同一份 `CLAUDE.md`。
+- 首页切换示例需求时，旁边浮出 AI 助手的回复（位置码 + 栗格码）；「能做什么」一节用真实界面截图讲物料、翻盖、分盘、洞洞板和官方配色；分享一节说明怎么用表单投稿。另有 404 页和分享卡片图（`site/og.png`，模板在 `scripts/og-card.html`）。
+- 新增 Issue 表单「分享一套收纳」（`.github/ISSUE_TEMPLATE/share.yml`）：贴项目文件、选打印机，勾选 MIT 许可和「没有个人信息」才能提交。
+- README 加了「一句话开始」和官方模型画廊。
 
 ### 改名：格物 GEWU → 栗格 LiGrid
 - 项目改名「栗格 LiGrid」，由栗子工作室 Lzi 发布。「栗」是工作室，「格」是 Gridfinity 的格子；「格物码」改叫「栗格码」，码的写法不变，旧项目文件照常打开。

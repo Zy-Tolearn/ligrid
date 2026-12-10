@@ -93,4 +93,5 @@ copy('app/fonts/OFL.txt', 'OFL.txt');
 copy('app/logo-mark.svg', 'logo-mark.svg');
 copy('docs/images/hero.png', 'app-light.png');
 copy('docs/images/hero-dark.png', 'app-dark.png');
+for (const f of ['feat-mats.jpg', 'feat-mats-dark.jpg', 'feat-plates.png']) copy(`docs/images/${f}`, f);
 console.log(`→ ${path.relative(process.cwd(), SITE) || SITE}`);

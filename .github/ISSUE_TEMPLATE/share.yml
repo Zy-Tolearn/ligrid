@@ -1,0 +1,76 @@
+name: 分享一套收纳 / Share a storage set
+description: 把你的项目文件贴上来，检查过后放进模型站的社区模型
+title: "[分享] "
+labels: [share]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢分享。一套收纳就是一个项目文件（`projects/<名字>.json`），贴进下面的框就行，不用打包 STL，也不用自己截图。
+        维护者会跑一遍 `ligrid check`、出预览图，没问题就放进[模型站](https://zy-tolearn.github.io/ligrid/#models)，有问题在这里回复你。
+
+        **贴之前看一眼**：项目文件里只有零件和物料。物料的数量、型号、价格不想公开的，删掉再贴，分格标签留着就够了。
+        不要贴立创订单原表（表头里有收货人、电话、地址）。
+
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+      description: 一句话叫得出来的名字
+      placeholder: 例如：A1 mini 0603 阻容翻盖盒
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: 说明
+      description: 放在哪、装什么、打印时要注意什么。会显示在模型站的详情里。
+      placeholder: 例如：放在工作台抽屉里，A1 mini 一盘打完底板；0402 的两盒配了翻盖，散料不串格。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: printer
+    attributes:
+      label: 打印机
+      description: 底板按这台的热床切分
+      options:
+        - A1 mini
+        - A1
+        - P1S / P1P
+        - X1C / X1 / X1E
+        - P2S
+        - X2D
+        - A2L
+        - H2S
+        - H2D / H2D Pro
+        - H2C
+        - 其他（写在说明里）
+    validations:
+      required: true
+
+  - type: textarea
+    id: project
+    attributes:
+      label: 项目文件
+      description: 栗格顶栏写着「已保存 · projects/名字.json」的那个文件；用记事本打开，全选复制，贴在这里。鼠标停在左上角的栗格图标上能看到项目目录。
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: photos
+    attributes:
+      label: 实物照片（可选）
+      description: 打印出来的样子，拖进这里就能上传。
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认
+      options:
+        - label: 我同意以 MIT 许可分享这套收纳（和栗格本身一样）
+          required: true
+        - label: 我看过贴上去的内容，里面没有收货人、电话、地址这类个人信息
+          required: true
